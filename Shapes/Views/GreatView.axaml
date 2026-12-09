@@ -22,6 +22,12 @@
             </DataTemplate>
         </ComboBox.ItemTemplate>
     </ComboBox>
+    <Button DockPanel.Dock="Bottom"
+            HorizontalAlignment="Stretch"
+            HorizontalContentAlignment="Center"
+            Command="{Binding ClearCommand}">
+        Очистить
+    </Button>
     <v:ShapeView Content="{Binding Content}" />
   </DockPanel>
 </UserControl>

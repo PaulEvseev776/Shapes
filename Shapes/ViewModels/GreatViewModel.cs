@@ -12,6 +12,8 @@ namespace Shapes.ViewModels
         [ObservableProperty]
         private ShapeViewModel content;
 
+        private ViewModelBase emptyShape = new EmptyShapeViewModel();
+
         private ViewModelBase? selectedItem;
 
         public ViewModelBase? SelectedItem
@@ -29,11 +31,18 @@ namespace Shapes.ViewModels
 
         public GreatViewModel()
         {
-            Content = new ShapeViewModel(new EmptyShapeViewModel());
+            Content = new ShapeViewModel(emptyShape);
 
             Items = new ObservableCollection<ViewModelBase>();
             Items.Add(new CircleViewModel());
             Items.Add(new TriangleViewModel());
+        }
+
+        [RelayCommand]
+        public void Clear()
+        {
+            Content.Content = emptyShape;
+            SelectedItem = null;
         }
     }
 }
