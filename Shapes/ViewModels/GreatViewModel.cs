@@ -33,6 +33,7 @@ namespace Shapes.ViewModels
 
             Items = new ObservableCollection<ViewModelBase>();
             Items.Add(new CircleViewModel());
+            Items.Add(new TriangleViewModel());
         }
     }
 }
