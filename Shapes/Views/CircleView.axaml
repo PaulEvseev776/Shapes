@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:vm="using:Shapes.ViewModels"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="800"
+             x:Class="Shapes.Views.CircleView"
+             x:DataType="vm:CircleViewModel">
+    <DockPanel>
+        <Label DockPanel.Dock="Top"
+               Content="{Binding Name}"
+               HorizontalContentAlignment="Center"/>
+        <Ellipse Width="{Binding Diameter}" 
+                 Height="{Binding Diameter}" 
+                 Stroke="Blue" 
+                 StrokeThickness="5"/>
+    </DockPanel>
+</UserControl>

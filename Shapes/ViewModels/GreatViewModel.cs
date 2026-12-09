@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 
 namespace Shapes.ViewModels
@@ -10,9 +12,27 @@ namespace Shapes.ViewModels
         [ObservableProperty]
         private ShapeViewModel content;
 
+        private ViewModelBase? selectedItem;
+
+        public ViewModelBase? SelectedItem
+        {
+            get { return selectedItem; }
+            set
+            { if (SetProperty(ref selectedItem, value))
+                {
+                    Content.Content = value!;
+                } 
+            }
+        }
+
+        public ObservableCollection<ViewModelBase> Items { get; }
+
         public GreatViewModel()
         {
             Content = new ShapeViewModel(new EmptyShapeViewModel());
+
+            Items = new ObservableCollection<ViewModelBase>();
+            Items.Add(new CircleViewModel());
         }
     }
 }
