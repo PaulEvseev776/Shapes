@@ -12,6 +12,6 @@
            HorizontalContentAlignment="Center">
         ИЗОБРАЖЕНИЕ ФИГУР
     </Label>
-    <v:ShapeView />
+    <v:ShapeView Content="{Binding Content}" />
   </DockPanel>
 </UserControl>
