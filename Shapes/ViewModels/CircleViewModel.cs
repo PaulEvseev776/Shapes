@@ -5,14 +5,14 @@ using System.Text;
 
 namespace Shapes.ViewModels
 {
-    public partial class CircleViewModel : ViewModelBase
+    public partial class CircleViewModel : AbstractShapeViewModel
     {
         [ObservableProperty]
         private double diameter;
 
         public CircleViewModel()
+            :base("Круг")
         {
-            Name = "Круг";
             Diameter = 200;
         }
     }

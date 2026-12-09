@@ -8,9 +8,9 @@ namespace Shapes.ViewModels
     public partial class ShapeViewModel : ViewModelBase
     {
         [ObservableProperty]
-        private ViewModelBase content;
+        private AbstractShapeViewModel content;
 
-        public ShapeViewModel(ViewModelBase content)
+        public ShapeViewModel(AbstractShapeViewModel content)
         {
             Content = content;
         }

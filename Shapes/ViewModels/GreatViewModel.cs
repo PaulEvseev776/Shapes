@@ -12,11 +12,11 @@ namespace Shapes.ViewModels
         [ObservableProperty]
         private ShapeViewModel content;
 
-        private ViewModelBase emptyShape = new EmptyShapeViewModel();
+        private AbstractShapeViewModel emptyShape = new EmptyShapeViewModel();
 
-        private ViewModelBase? selectedItem;
+        private AbstractShapeViewModel? selectedItem;
 
-        public ViewModelBase? SelectedItem
+        public AbstractShapeViewModel? SelectedItem
         {
             get { return selectedItem; }
             set
@@ -27,13 +27,13 @@ namespace Shapes.ViewModels
             }
         }
 
-        public ObservableCollection<ViewModelBase> Items { get; }
+        public ObservableCollection<AbstractShapeViewModel> Items { get; }
 
         public GreatViewModel()
         {
             Content = new ShapeViewModel(emptyShape);
 
-            Items = new ObservableCollection<ViewModelBase>();
+            Items = new ObservableCollection<AbstractShapeViewModel>();
             Items.Add(new CircleViewModel());
             Items.Add(new TriangleViewModel());
         }

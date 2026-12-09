@@ -4,11 +4,10 @@ using System.Text;
 
 namespace Shapes.ViewModels
 {
-    public partial class TriangleViewModel : ViewModelBase
+    public partial class TriangleViewModel : AbstractShapeViewModel
     {
         public TriangleViewModel()
-        {
-            Name = "Треугольник";
-        }
+            :base("Треугольник")
+        { }
     }
 }
